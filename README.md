@@ -3,7 +3,7 @@
 This example is showing Simple Data Structure using **JavaScript / ES6+**. All the examples are tested in [Node JS](https://nodejs.org/en/docs/guides/) environment with the help of testing framework [Jest](https://jestjs.io/docs/getting-started).
 
 
-![Node JS](https://img.shields.io/badge/Node_JS-22.1.3-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![npm](https://img.shields.io/badge/npm-10.1.3-00CA8E?logo=npm) ![Jest](https://img.shields.io/badge/Jest-29.3.2-FD5750?logo=jest)
+![Node JS](https://img.shields.io/badge/Node_JS-22.1.3-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![npm](https://img.shields.io/badge/npm-10.1.3-00CA8E?logo=npm) ![Jest](https://img.shields.io/badge/Jest-29.3.2-FD5750?logo=jest) ![Coverage](https://img.shields.io/badge/Coverage-91%25-brightgreen?logo=codecov) 
 
 ## Features
 
