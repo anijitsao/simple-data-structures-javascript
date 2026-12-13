@@ -13,7 +13,7 @@ This example is showing Simple Data Structure using **JavaScript / ES6+**. All t
 
 ### Arrays
 
-- Several Array related operations added
+- Several Array related operations are added.
 
 ---
 
@@ -21,8 +21,8 @@ This example is showing Simple Data Structure using **JavaScript / ES6+**. All t
 ### Data Structures
 
 <ol start=1>
-<li> Stack and its various operations are described using Array</li>.
-<li> Queue and its various operations are described using Array</li>.
+<li> Stack and its various operations are described using Array.</li>
+<li> Queue and its various operations are described using Array.</li>
 
 </ol>
 
