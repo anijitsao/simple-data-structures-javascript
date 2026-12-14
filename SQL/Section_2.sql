@@ -89,3 +89,44 @@ FROM products AS p
 LEFT JOIN orders AS o
 ON p.product_id = o.product_id
 WHERE o.quantity IS NULL;
+
+-- 47
+SELECT full_name, COALESCE(SUM(total_spending),0)
+  FROM
+(
+  SELECT cd.full_name , (o.quantity * o.unit_price) AS total_spending
+  FROM orders AS o
+  RIGHT JOIN(
+    SELECT c.full_name, d.order_id
+    FROM customer AS c
+    JOIN delivery AS d
+    ON c.customer_id = d.customer_id
+  ) AS cd
+  ON o.order_id = cd.order_id
+) AS customer_total_spending
+GROUP BY full_name;
+
+-- 48
+SELECT city, COUNT(*) AS customer_count
+FROM customer
+GROUP BY city
+ORDER BY customer_count DESC
+LIMIT 1;
+
+-- 49
+SELECT COUNT(DISTINCT customer_id) AS active_customers FROM delivery;
+
+-- 50
+SELECT AVG(individual_order_value) AS average_order_value
+  FROM (
+    SELECT order_id, SUM(quantity * unit_price) individual_order_value
+    FROM orders
+    GROUP BY order_id
+);
+
+-- 51
+SELECT c.full_name, d.order_id, d.order_date, d.status
+FROM customer AS c
+JOIN delivery AS d
+ON c.customer_id = d.customer_id
+WHERE d.status = 'Delivered';
