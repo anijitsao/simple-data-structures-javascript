@@ -130,3 +130,66 @@ FROM customer AS c
 JOIN delivery AS d
 ON c.customer_id = d.customer_id
 WHERE d.status = 'Delivered';
+
+-- 52
+SELECT p.category , COALESCE(SUM(o.quantity),0) AS total_quantity_sold
+FROM products AS p
+LEFT JOIN orders AS o
+ON p.product_id = o.product_id
+GROUP BY p.category;
+
+-- 53
+SELECT c.full_name, c.city, COUNT(d.order_id) AS total_order_count
+FROM customer AS c
+LEFT JOIN delivery AS d
+ON c.customer_id = d.customer_id
+WHERE c.city IN ('Bengaluru', 'Mumbai')
+GROUP BY c.full_name, c,city;
+
+-- 54
+SELECT d.*
+FROM delivery AS d
+LEFT JOIN orders AS o
+ON d.order_id = o.order_id
+WHERE o.order_id IS NULL;
+
+-- 55
+SELECT p.category , SUM(o.quantity * o.unit_price) AS total_revenue_generated
+FROM products AS p
+JOIN orders AS o
+ON p.product_id = o.product_id
+WHERE p.category = 'Electronics'
+GROUP BY p.category;
+
+-- 56
+SELECT c.full_name, MIN(d.order_date) AS earliest_order_date, MAX(d.order_date) AS latest_order_date
+FROM customer AS c
+JOIN delivery AS d
+ON c.customer_id = d.customer_id
+GROUP BY c.full_name;
+
+-- 57
+SELECT order_id, COUNT(*) AS total_items FROM orders GROUP BY order_id;
+
+-- 58
+SELECT p.product_name, COALESCE(SUM(o.quantity * o.unit_price),0) AS total_revenue
+FROM products AS p
+LEFT JOIN orders AS o
+ON p.product_id = o.product_id
+GROUP BY p.product_name
+ORDER BY total_revenue DESC;
+
+-- 59
+SELECT customer_id, COUNT(*) AS number_of_orders
+FROM delivery
+GROUP BY customer_id
+HAVING count(*) > 1;
+
+-- 60
+SELECT c.full_name, d.order_id, d.order_date, SUM(o.quantity * o.unit_price) AS total_order_amount
+FROM customer AS c
+JOIN delivery AS d
+ON c.customer_id = d.customer_id
+JOIN orders AS o
+ON d.order_id = o.order_id
+GROUP BY c.full_name, d.order_id,  d.order_date;
