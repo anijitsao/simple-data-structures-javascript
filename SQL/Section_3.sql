@@ -144,3 +144,36 @@ inventory AS (
 SELECT inventory.category, COALESCE(revenue.total_revenue, 0) AS revenue, inventory.inventory_value
 FROM inventory
 LEFT JOIN revenue ON inventory.category = revenue.category;
+
+-- 76
+SELECT order_id, SUM(quantity) AS total_item_quantity
+FROM orders
+GROUP BY order_id
+HAVING SUM(quantity) > 2;
+
+-- 77
+SELECT DISTINCT c.*, d.order_date
+FROM customer AS c
+JOIN delivery AS d
+ON c.customer_id = d.customer_id
+WHERE d.order_date BETWEEN '2025-04-01' AND '2025-04-30';
+
+-- 78
+WITH stock AS (SELECT product_id, stock_qty FROM products),
+
+ordered AS (SELECT product_id, COALESCE(SUM(quantity),0) AS ordered_quantity
+FROM orders
+GROUP by product_id)
+
+SELECT s.product_id, s.stock_qty, o.ordered_quantity
+FROM stock AS s
+LEFT JOIN ordered AS o
+ON s.product_id = o.product_id
+WHERE s.stock_qty < o.ordered_quantity;
+
+-- or use this query
+SELECT p.product_id, p.product_name, p.stock_qty, SUM(o.quantity) AS total_ordered
+FROM products p
+JOIN orders o ON p.product_id = o.product_id
+GROUP BY p.product_id, p.product_name, p.stock_qty
+HAVING p.stock_qty < SUM(o.quantity);
