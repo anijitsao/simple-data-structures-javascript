@@ -177,3 +177,154 @@ FROM products p
 JOIN orders o ON p.product_id = o.product_id
 GROUP BY p.product_id, p.product_name, p.stock_qty
 HAVING p.stock_qty < SUM(o.quantity);
+
+-- 79
+WITH ov AS (
+  SELECT order_id, SUM(quantity * unit_price) AS order_value
+  FROM orders
+  GROUP BY order_id
+),
+cd AS (
+  SELECT c.full_name, d.order_id
+  FROM customer AS c
+  JOIN delivery AS d
+  ON c.customer_id = d.customer_id
+)
+
+SELECT cd.full_name,  ov.order_id, ov.order_value
+FROM cd
+JOIN ov
+ON cd.order_id = ov.order_id
+ORDER BY order_value DESC
+LIMIT 1;
+
+-- 80
+WITH ov AS (
+  SELECT order_id, SUM(quantity * unit_price) AS order_value
+  FROM orders
+  GROUP BY order_id
+),
+cd AS (
+  SELECT c.full_name, c.city, d.order_id
+  FROM customer AS c
+  LEFT JOIN delivery AS d
+  ON c.customer_id = d.customer_id
+)
+
+SELECT cd.city, COALESCE(SUM(ov.order_value),0) total_city_revenue
+FROM cd
+LEFT JOIN ov
+ON cd.order_id = ov.order_id
+GROUP BY cd.city;
+
+-- 81
+SELECT order_id, COALESCE(COUNT(order_item_id),0) AS items_count FROM orders WHERE order_id IN(
+  SELECT order_id
+  FROM delivery
+  WHERE status = 'Cancelled'
+)
+GROUP BY order_id;
+
+-- 82
+WITH customer_purchase_values AS(
+  SELECT c.full_name, COALESCE(SUM(o.quantity * o.unit_price),0) AS total_order_value
+  FROM customer AS c
+  LEFT JOIN delivery AS d
+  ON c.customer_id = d.customer_id
+  LEFT JOIN orders AS o
+  ON d.order_id = o.order_id
+  GROUP BY c.full_name
+)
+
+SELECT full_name,
+  total_order_value AS individual_spend,
+  SUM(total_order_value) OVER () AS total_revenue,
+  ROUND (total_order_value * 100 / SUM(total_order_value) OVER (),2) AS individual_share
+FROM customer_purchase_values;
+
+-- 83
+SELECT *
+FROM products
+WHERE category IN(
+    SELECT category FROM products
+    GROUP BY category
+    HAVING SUM(stock_qty) > 30
+);
+
+-- 84
+WITH customer_ordered_products AS (
+  SELECT c.customer_id, c.full_name, d.order_id, o.product_id
+  FROM customer AS c
+  JOIN delivery AS d
+  ON c.customer_id = d.customer_id
+  JOIN orders AS o
+  ON d.order_id = o.order_id
+)
+
+SELECT COUNT(DISTINCT product_id) AS distinct_product_ordered, full_name
+FROM customer_ordered_products
+GROUP BY customer_id, full_name
+HAVING COUNT(DISTINCT product_id) > 1;
+
+--85
+SELECT * FROM delivery
+WHERE order_date IN(
+    SELECT MAX(order_date) FROM delivery
+);
+
+-- 86
+SELECT c.full_name,
+  c.signup_date,
+  MIN(d.order_date) AS first_order_date,
+  (MIN(d.order_date)- c.signup_date) AS days_to_first_order
+FROM customer AS c
+JOIN delivery AS d
+ON c.customer_id = d.customer_id
+GROUP BY c.customer_id;
+
+-- 87
+SELECT d.order_id,
+  CASE
+     WHEN o.order_item_id IS NOT NULL THEN 'Has_items'
+     ELSE 'No_items'
+  END AS items_status
+FROM delivery AS d
+LEFT JOIN orders AS o
+ON d.order_id = o.order_id;
+
+-- 88
+SELECT p.category, COUNT(*) AS count_of_orders
+FROM products AS p
+LEFT JOIN orders AS o
+ON p.product_id = o.product_id
+GROUP BY p.category
+HAVING COUNT(*) < 2;
+
+-- 89
+WITH orders_total AS (
+  SELECT order_id, SUM(quantity * unit_price) AS order_value
+  FROM orders
+  GROUP BY order_id
+),
+
+ customer_orders AS(
+  SELECT c.customer_id, c.full_name, d.order_id
+  FROM customer AS c
+  LEFT JOIN delivery AS d
+  ON c.customer_id = d.customer_id
+ )
+
+SELECT co.full_name, COALESCE(SUM(ot.order_value), 0) AS individual_spend
+FROM orders_total AS ot
+RIGHT JOIN customer_orders AS co
+ON ot.order_id = co.order_id
+GROUP BY co.customer_id, co.full_name
+HAVING COALESCE(SUM(ot.order_value), 0) >= 5000;
+
+-- 90
+SELECT c.*
+FROM customer c
+WHERE NOT EXISTS (
+  SELECT 1 FROM delivery d
+  WHERE d.customer_id = c.customer_id AND d.status = 'Delivered'
+);
