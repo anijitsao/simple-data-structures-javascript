@@ -1,4 +1,5 @@
-import { LinkedList } from "./LinkedList";
+import { describe, test, expect } from "vitest";
+import { LinkedList } from "./LinkedList.js";
 
 describe("Testing LinkedList Operations", () => {
   // inserting elements

@@ -1,4 +1,5 @@
-import { fibonacci, printFibonacciChain } from "./fibonacci";
+import { describe, test, expect } from "vitest";
+import { fibonacci, printFibonacciChain } from "./fibonacci.js";
 
 describe("Testing fibonacci of a number", () => {
   test("When the number is 0", () => {

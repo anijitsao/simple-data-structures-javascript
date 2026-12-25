@@ -1,4 +1,5 @@
-import { reverseArray, findMinimum, findOccurrence } from "./arrayRelated";
+import { describe, test, expect } from "vitest";
+import { reverseArray, findMinimum, findOccurrence } from "./arrayRelated.js";
 
 describe("Testing Array Reversal", () => {
   test("Testing when no array provided", () => {

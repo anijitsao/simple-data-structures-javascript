@@ -1,3 +1,4 @@
+import { describe, test, expect } from "vitest";
 // import the class
 import Stack from "./stackUsingArray.js";
 

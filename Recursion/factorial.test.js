@@ -1,4 +1,5 @@
-import { factorial } from "./factorial";
+import { describe, test, expect } from "vitest";
+import { factorial } from "./factorial.js";
 
 describe("Testing factorial of a number", () => {
   test("When the number is 0", () => {

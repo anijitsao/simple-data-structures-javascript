@@ -1,6 +1,6 @@
 // this example shows class inheritence in JavaScript along with
 // use of method overriding, super keyword
-class Person {
+export class Person {
   constructor(name) {
     this.name = name;
   }
@@ -13,7 +13,7 @@ class Person {
   }
 }
 
-class Student extends Person {
+export class Student extends Person {
   constructor(name, profession) {
     // Must call super constructor in derived class before accessing 'this'
     super(name); // access/supply Parent's property name

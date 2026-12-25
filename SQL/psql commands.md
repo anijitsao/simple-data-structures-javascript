@@ -1,7 +1,7 @@
 ### Top 10 psql Meta Commands
 ---
 
-PstgreSQL has a command line facility called `psql`. It is used to access PostgreSQL and run various SQL queries in it. This guide has a table of reference commands of the same. 
+PostgreSQL has a command line facility called `psql`. It is used to access PostgreSQL and run various SQL queries in it. This guide has a table of reference commands of the same. 
 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-19.0.1-4169E1?logo=postgresql)
 

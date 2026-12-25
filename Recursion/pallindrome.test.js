@@ -1,4 +1,5 @@
-import { isPallindrome } from "./pallindrome";
+import { describe, test, expect } from "vitest";
+import { isPallindrome } from "./pallindrome.js";
 
 describe("Testing isPallindrome of a string", () => {
   test("When the string is empty", () => {

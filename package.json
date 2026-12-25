@@ -4,7 +4,7 @@
   "description": "This example is showing Simple Data Structure using **JavaScript / ES6+**",
   "main": "index.js",
   "scripts": {
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "test": "vitest"
   },
   "type": "module",
   "repository": {
@@ -18,10 +18,8 @@
     "url": "https://github.com/anijitsao/simple-data-structures-javascript/issues"
   },
   "homepage": "https://github.com/anijitsao/simple-data-structures-javascript#readme",
-  "jest": {
-    "collectCoverage": true
-  },
   "devDependencies": {
-    "jest": "^29.3.1"
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^5.1.2"
   }
 }
