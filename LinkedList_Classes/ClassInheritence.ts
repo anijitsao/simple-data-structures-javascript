@@ -1,28 +1,31 @@
 // this example shows class inheritence in JavaScript along with
 // use of method overriding, super keyword
 export class Person {
-  constructor(name) {
+  constructor(public name: string) {
     this.name = name;
   }
   greet() {
-    console.log("Hello", this.name);
+    return `Hello, ${this.name}`;
   }
 
   status() {
-    console.log(`Hello ${this.name} how are you ?`);
+    return `Hello ${this.name} how are you ?`;
   }
 }
 
 export class Student extends Person {
-  constructor(name, profession) {
+  constructor(
+    name: string,
+    public profession = "student",
+  ) {
     // Must call super constructor in derived class before accessing 'this'
     super(name); // access/supply Parent's property name
-    this.profession = profession || "student";
+    this.profession = profession;
   }
 
   // method overriding
   status() {
-    console.log(`Hello Student ${this.name} how are you ?`);
+    return `Hello Student ${this.name} how are you ?`;
   }
 }
 
