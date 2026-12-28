@@ -1,20 +1,21 @@
-import { describe, test, expect } from "vitest";
+import { describe, test } from "node:test";
+import assert from "node:assert/strict";
 import { factorial } from "./factorial.js";
 
 describe("Testing factorial of a number", () => {
   test("When the number is 0", () => {
-    expect(factorial(0)).toEqual(1);
+    assert.deepEqual(factorial(0), 1);
   });
 
   test("When the number is 1", () => {
-    expect(factorial(1)).toEqual(1);
+    assert.deepEqual(factorial(1), 1)
   });
 
   test("When there is no number", () => {
-    expect(factorial()).toEqual(false);
+    assert.deepEqual(factorial(), false);
   });
 
   test("Testing factorial of 5", () => {
-    expect(factorial(5)).toEqual(120);
+    assert.deepEqual(factorial(5), 120);
   });
 });
