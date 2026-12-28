@@ -1,15 +1,15 @@
 # simple-data-structures-javascript
 
-This example is showing Simple Data Structure using **JavaScript / ES6+**. All the examples are tested in [Node JS](https://nodejs.org/en/docs/guides/) environment with the help of testing framework [Vitest](https://vitest.dev/guide/).
+This example is showing Simple Data Structure using **JavaScript / ES6+**. All the examples are tested in [Node JS](https://nodejs.org/en/docs/guides/) environment with the help of Node JS built-in testing framework [Node JS Test Runner](https://nodejs.org/api/test.html).
 
 
-![Node JS](https://img.shields.io/badge/Node_JS-26.4.0-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![npm](https://img.shields.io/badge/npm-12.2.2-00CA8E?logo=npm) ![Vitest](https://img.shields.io/badge/Vitest-5.1.2-00FF74?logo=vitest) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-19.0.2-4169E1?logo=postgresql&logoColor=81D4FA) ![Coverage](https://img.shields.io/badge/Coverage-96%25-brightgreen?logo=codecov) 
+![Node JS](https://img.shields.io/badge/Node_JS-26.4.0-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![npm](https://img.shields.io/badge/npm-12.2.2-00CA8E?logo=npm) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-19.0.2-4169E1?logo=postgresql&logoColor=81D4FA) ![Coverage](https://img.shields.io/badge/Coverage-96%25-brightgreen?logo=codecov) 
 
 ## Features
 
 1. Simple Data Structure explanation using **JavaScript**.
 2. All examples are written using **JavaScript/ ES6+**.
-3. **Unit test cases** are written using [Vitest](https://vitest.dev/guide/).
+3. **Unit test cases** are written using [Node JS Test Runner](https://nodejs.org/api/test.html).
 
 ### Arrays
 
