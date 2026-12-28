@@ -4,7 +4,7 @@
   "description": "This example is showing Simple Data Structure using **JavaScript / ES6+**",
   "main": "index.js",
   "scripts": {
-    "test": "vitest"
+    "test": "node --test --experimental-test-coverage"
   },
   "type": "module",
   "repository": {

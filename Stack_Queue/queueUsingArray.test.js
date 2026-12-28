@@ -6,7 +6,7 @@ import Queue from "./queueUsingArray.js";
 // initialize the Queue object
 const queueTest = new Queue();
 
-describe("=============== Testing Queue Data Structure with Jest ===============", () => {
+describe("=============== Testing Queue Data Structure  ===============", () => {
   test("Checking the Empty Queue", () => {
     assert.deepEqual(queueTest.getSize(), 0);
   });

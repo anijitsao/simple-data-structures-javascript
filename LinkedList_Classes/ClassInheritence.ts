@@ -1,7 +1,13 @@
 // this example shows class inheritence in JavaScript along with
 // use of method overriding, super keyword
+
+/**
+ * Node JS uses Type stripping while using node ClassInheritence.ts from CLI
+ * For production usage, use TypeScript with tsconfig.json
+ */
 export class Person {
-  constructor(public name: string) {
+  name: string;
+  constructor(name: string) {
     this.name = name;
   }
   greet() {
@@ -14,10 +20,8 @@ export class Person {
 }
 
 export class Student extends Person {
-  constructor(
-    name: string,
-    public profession = "student",
-  ) {
+  profession = "student";
+  constructor(name: string, profession = "student") {
     // Must call super constructor in derived class before accessing 'this'
     super(name); // access/supply Parent's property name
     this.profession = profession;
