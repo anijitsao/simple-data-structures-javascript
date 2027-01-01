@@ -1,0 +1,36 @@
+* {
+    border: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+
+.user-card {
+    display: grid;
+    border: solid 1px #eee;
+    grid-template-rows: 1fr 0.1fr 0.1fr 0.1fr;
+    grid-template-columns: 1fr;
+    padding: 0.5rem;
+    margin-bottom: 2px;
+}
+
+.user-name {
+    font-size: 2rem;
+    justify-self: center;
+}
+
+.phone-number {
+    color: #bbb;
+    justify-self: start;
+}
+
+.website {
+    justify-self: right;
+}
+
+.btn {
+    padding: 1rem;
+}
